@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskers Connect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="loginPage" class="auth">
+  <div class="auth-box">
+    <div class="logo">Taskers <span>Connect</span></div>
+    <h1>Welcome Back</h1><p>Login to post or perform tasks.</p>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button>Login</button>
+    </form>
+    <p class="switch">Don't have an account? <button type="button" class="link" onclick="showAuth('signup')">Create one</button></p>
+    <p id="loginMessage" class="message"></p>
+  </div>
+</section>
+
+<section id="signupPage" class="auth hidden">
+  <div class="auth-box">
+    <div class="logo">Taskers <span>Connect</span></div>
+    <h1>Create Account</h1><p>Join Taskers Connect today.</p>
+    <form id="signupForm">
+      <input id="signupName" placeholder="Full name" required>
+      <input id="signupEmail" type="email" placeholder="Email address" required>
+      <input id="signupPhone" type="tel" placeholder="Phone number" required>
+      <input id="signupPassword" type="password" placeholder="Password" required>
+      <button>Create Account</button>
+    </form>
+    <p class="switch">Already have an account? <button type="button" class="link" onclick="showAuth('login')">Login</button></p>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+<aside class="sidebar">
+  <div class="logo">Taskers <span>Connect</span></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">Dashboard</button>
+    <button class="nav" data-page="tasks">Find Tasks</button>
+    <button class="nav" data-page="post">Post a Task</button>
+    <button class="nav" data-page="myTasks">My Tasks</button>
+    <button class="nav" data-page="profile">My Profile</button>
+  </nav>
+  <button id="logout" class="logout">Logout</button>
+</aside>
+
+<main>
+<header><div><h2 id="title">Dashboard</h2><p id="welcome"></p></div><div id="avatar" class="avatar">U</div></header>
+
+<section id="dashboard" class="page">
+  <div class="hero"><small>TASKERS CONNECT</small><h1>Post tasks. Find work. Get it done.</h1><p>Connect with people who need your skills or post a task and find someone to do it.</p><button class="primary" onclick="showPage('tasks')">Find Tasks</button></div>
+  <div class="stats">
+    <div><span>Total Tasks</span><b id="total">0</b></div><div><span>Available</span><b id="available">0</b></div>
+    <div><span>My Tasks</span><b id="mine">0</b></div><div><span>Completed</span><b id="done">0</b></div>
+  </div>
+  <div class="heading"><h3>Recent Tasks</h3><button class="link" onclick="showPage('tasks')">View all</button></div>
+  <div id="recent" class="grid"></div>
+</section>
+
+<section id="tasks" class="page hidden">
+  <div class="heading"><div><h3>Find Tasks</h3><p>Choose a task you can perform.</p></div></div>
+  <div class="filters"><input id="search" placeholder="Search tasks..."><select id="category"><option>All</option><option>Graphic Design</option><option>Web Development</option><option>Writing</option><option>Video Editing</option><option>Photography</option><option>Data Entry</option><option>Other</option></select></div>
+  <div id="taskGrid" class="grid"></div>
+</section>
+
+<section id="post" class="page hidden">
+  <div class="card form-card"><h3>Post a New Task</h3><p>Tell taskers what you need done.</p>
+  <form id="taskForm">
+    <label>Task Title<input id="taskTitle" placeholder="e.g. Design a business logo" required></label>
+    <div class="row"><label>Category<select id="taskCategory" required><option value="">Select category</option><option>Graphic Design</option><option>Web Development</option><option>Writing</option><option>Video Editing</option><option>Photography</option><option>Data Entry</option><option>Other</option></select></label><label>Budget (₦)<input id="budget" type="number" required></label></div>
+    <label>Location<input id="location" placeholder="Remote / Calabar / Lagos" required></label>
+    <label>Description<textarea id="description" rows="5" placeholder="Describe the task..." required></textarea></label>
+    <button class="primary">Post Task</button>
+  </form></div>
+</section>
+
+<section id="myTasks" class="page hidden"><div class="heading"><div><h3>My Tasks</h3><p>Tasks you are performing or have completed.</p></div></div><div id="myList" class="grid"></div></section>
+
+<section id="profile" class="page hidden">
+  <div class="card profile">
+    <div id="profileAvatar" class="big-avatar">U</div><h2 id="profileName"></h2><p id="profileEmail"></p>
+    <div class="profile-info"><div><span>Phone</span><b id="profilePhone"></b></div><div><span>Skills</span><b id="profileSkills"></b></div><div><span>Member Since</span><b id="joined"></b></div></div>
+  </div>
+  <div class="card form-card"><h3>Update Profile</h3>
+    <form id="profileForm"><label>Full Name<input id="nameInput" required></label><label>Phone Number<input id="phoneInput" required></label><label>Skills<input id="skillsInput" placeholder="Design, Writing, Editing"></label><button class="primary">Save Profile</button></form>
+  </div>
+</section>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
